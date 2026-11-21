@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#191427">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src 'self' data:;">
+  <meta name="description" content="Projet de politique de confidentialité et de transparence PMersion, en cours de validation.">
+  <title>Vie privée et transparence | PMersion (projet à valider)</title>
+  <style>
+    :root{font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif;color:#f8f3ff;background:#191427}
+    *{box-sizing:border-box}body{margin:0}a{color:#f6c79c;text-underline-offset:4px}a:focus-visible{outline:3px solid #e7cb72;outline-offset:3px}
+    header{border-bottom:1px solid #4b3a61;padding:18px max(20px,calc((100vw - 980px)/2));display:flex;gap:20px;align-items:center;justify-content:space-between}
+    header strong{font-size:20px;letter-spacing:-.05em}header nav{display:flex;gap:18px;font-size:14px}
+    main{max-width:980px;margin:auto;padding:clamp(20px,5vw,54px)}.eyebrow{font-size:12px;letter-spacing:.18em;color:#efbf95;text-transform:uppercase;font-weight:750}
+    h1{font-size:clamp(40px,7vw,76px);line-height:1.05;letter-spacing:-.065em;margin:14px 0 20px;max-width:800px}
+    h2{font-size:25px;line-height:1.25;letter-spacing:-.02em;margin:0 0 12px}p{margin:0 0 15px;color:#e1d9eb}li{margin-bottom:9px}
+    .lead{max-width:760px;font-size:19px;color:#dcd2e8}
+    .notice{border:1px solid #e7bd86;border-left:6px solid #efbf95;padding:19px 22px;border-radius:12px;background:#332439;margin:30px 0}.notice strong{color:#fff}
+    .path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:36px 0}.path article{padding:18px;border:1px solid #635371;border-radius:16px;background:#241b35}.path b{display:block;font-size:15px;margin:8px 0}.path p{font-size:13px}.path em{font-size:12px;color:#efbf95;font-style:normal;letter-spacing:.05em}
+    section{border-top:1px solid #534263;padding:26px 0}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .muted{color:#c1b5d0;font-size:14px}.timestamp{font-size:13px;color:#c3b7ce;margin-top:30px}
+    footer{padding:24px max(20px,calc((100vw - 980px)/2));border-top:1px solid #534263;font-size:13px;color:#b8abc8}
+    @media(max-width:680px){header{align-items:flex-start;flex-direction:column}.path,.cols{grid-template-columns:1fr}main{padding:20px}}
+    @media print{:root{color:#111;background:white}a{color:#333}.path article,.notice{background:#eee;color:#111}p,.lead,.muted{color:#333}}
+  </style>
+</head>
+<body>
+  <header><strong>PMersion<span aria-hidden="true"> / </span><span class="muted">transparence</span></strong><nav aria-label="Navigation"><a href="https://pmersion.com/">Accueil</a><a href="https://pmersion.com/beta/">Studio</a></nav></header>
+  <main>
+    <p class="eyebrow">Protection des données · projet du 21 novembre 2026</p>
+    <h1>Vos données. Nos responsabilités.</h1>
+    <p class="lead">PMersion réunit une vitrine, des ateliers fictifs dans le navigateur et, selon l'espace utilisé, un service authentifié et un assistant IA. Ces traitements ne sont pas identiques.</p>
+    <aside class="notice" aria-label="Statut juridique">
+      <strong>Document de travail, non validé juridiquement.</strong>
+      <p>Cette page décrit les traitements repérés dans le code. L'identité complète du responsable du traitement, son adresse, le contact de confidentialité, les bases légales, durées exactes de conservation, prestataires et transferts internationaux doivent être confirmés avant toute publication définitive. Elle ne vaut pas déclaration de conformité RGPD.</p>
+    </aside>
+    <div class="path">
+      <article><em>01 / DÉCOUVERTE</em><b>Ateliers publics</b><p>Des simulations fictives et des brouillons conservés principalement dans le navigateur.</p></article>
+      <article><em>02 / COMPTE</em><b>Parcours authentifié</b><p>Une identité de session et des données de parcours peuvent être conservées par les services connectés.</p></article>
+      <article><em>03 / ASSISTANT</em><b>P-Mero</b><p>Les questions envoyées à l'IA peuvent être traitées par un fournisseur distant si ce service est activé.</p></article>
+    </div>
+    <section><h2>1. Responsable du traitement et contact</h2>
+      <p>Produit : <strong>PMersion</strong>. <strong>Identité juridique, coordonnées postales et adresse de contact RGPD : à renseigner et vérifier par l'éditeur avant publication.</strong> Les demandes d'accès, rectification, effacement et opposition devront disposer d'un canal effectivement opérationnel.</p>
+    </section>
+    <section><h2>2. Les données traitées, selon votre espace</h2>
+      <div class="cols">
+        <div><h3>Studio public et démonstrations</h3><p>Certains choix, documents fictifs, brouillons, préférences d'affichage et paramètres du compagnon P-Mero peuvent être stockés localement dans votre navigateur. Supprimer les données du site dans le navigateur peut effacer ces éléments.</p><p>Le formulaire de préparation de démonstration affiche un texte à copier : il n'envoie pas lui-même les informations au serveur PMersion.</p></div>
+        <div><h3>Parcours privés</h3><p>Lorsqu'une fonction de compte est activée, les données peuvent comprendre un lien d'identité avec Clerk, un profil de parcours minimal, un Project Twin, des décisions, des preuves, des retours et des événements de navigation limités. Les mots de passe sont gérés par le fournisseur d'identité, non par les tables PMersion.</p></div>
+      </div>
+      <p><strong>Assistant IA :</strong> si vous posez une question à P-Mero et que l'inférence distante est active, son contenu est transmis au service concerné pour générer la réponse. N'envoyez pas de donnée professionnelle confidentielle ni de donnée réelle sensible dans les exercices ou le chat.</p>
+    </section>
+    <section><h2>3. Finalités et fondements</h2>
+      <p>Les fonctionnalités constatées visent le fonctionnement des exercices et comptes, la conservation de projets fictifs, la sécurité, le diagnostic technique, l'assistance et l'amélioration du service. <strong>Le fondement juridique précis de chaque traitement reste à documenter.</strong> Aucun consentement à des traceurs non essentiels ne doit être supposé à partir de la navigation.</p>
+    </section>
+    <section><h2>4. Traceurs, stockage et mesures d'audience</h2>
+      <p>Les préférences et les brouillons peuvent utiliser le stockage local du navigateur. Les espaces authentifiés peuvent exiger des mécanismes de session. Une télémétrie applicative limitée existe dans certains environnements privés. <strong>L'inventaire navigateur des cookies et traceurs tiers doit être effectué avant la version définitive.</strong></p>
+      <p>Les traceurs strictement nécessaires peuvent relever d'exemptions. Tout traceur soumis à consentement doit faire l'objet d'une information et d'un choix avant son activation. Aucun bandeau de consentement décoratif ne sera ajouté sans besoin établi.</p>
+    </section>
+    <section><h2>5. Hébergement, destinataires et durée de conservation</h2>
+      <p>Le site public utilise GitHub Pages; des services d'API peuvent utiliser Cloudflare, et la connexion au compte peut s'appuyer sur Clerk. Les journaux techniques peuvent être traités par les prestataires pour fournir et sécuriser le service. <strong>La liste finale des sous-traitants, les lieux de traitement, les éventuels transferts hors Espace économique européen, leurs garanties et les durées de conservation restent à vérifier.</strong></p>
+    </section>
+    <section><h2>6. Vos droits et la suppression</h2>
+      <p>Selon les traitements et les bases légales applicables, vous pouvez demander l'accès, la rectification, l'effacement, la limitation, l'opposition ou la portabilité de vos données. Vous pouvez également introduire une réclamation auprès de la <a href="https://www.cnil.fr/">CNIL</a>.</p>
+      <p>Dans certains parcours authentifiés de PMersion, une fonction d'export JSON et de suppression des données applicatives est prévue. Cette suppression ne supprime pas nécessairement le compte géré séparément chez Clerk. Les données conservées uniquement dans votre navigateur s'effacent depuis les paramètres du navigateur.</p>
+    </section>
+    <section><h2>7. Sécurité et évolution</h2>
+      <p>PMersion utilise HTTPS pour ses pages publiques et sépare, dans son code, les environnements et les contrôles d'accès. Une transmission chiffrée ne garantit pas à elle seule la conformité du service. Toute nouvelle intégration de connecteur, de paiement ou d'IA nécessitera une révision préalable de cette information.</p>
+      <p class="muted">Références : <a href="https://www.cnil.fr/fr/conformite-rgpd-information-des-personnes-et-transparence">CNIL, information des personnes</a> et <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/regles">CNIL, traceurs</a>.</p>
+    </section>
+    <p class="timestamp">Brouillon : 21 novembre 2026 · Dernière vérification technique partielle : même date · Publication définitive : non autorisée</p>
+  </main>
+  <footer>PMersion · Démonstrations fictives · Projet de transparence à compléter avant publication</footer>
+</body>
+</html>
