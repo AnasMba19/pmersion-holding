@@ -66,3 +66,12 @@ test("the public Worker refuses a visitor on the advanced demo endpoint", async 
   expect(response.status()).toBe(401);
   expect((await response.json()).error.code).toBe("DEMO_SESSION_REQUIRED");
 });
+
+test("an unknown address shows the site's own page", async ({ page, request }) => {
+  await exactSource(request);
+  const response = await page.goto("/nimporte-quoi");
+  expect(response.status()).toBe(404);
+  await expect(page.getByRole("heading", { name: "Cette page n’existe pas." })).toBeVisible();
+  await page.getByRole("link", { name: "Revenir à l’accueil" }).click();
+  await expect(page.getByRole("heading", { name: "Votre projet sera-t-il prêt à temps ?" })).toBeVisible();
+});

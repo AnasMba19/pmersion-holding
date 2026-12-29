@@ -219,3 +219,24 @@ test("discovery has an available LinkedIn preview and an accessible demo entranc
   await page.getByRole("link", { name: "Explorer le projet Hôtel sans compte" }).click();
   await expect(page.getByRole("heading", { name: "Hôtel · 120 chambres" })).toBeVisible();
 });
+
+test("the site policy blocks nothing the pages need and the root files are served", async ({ page, request, baseURL }) => {
+  await exactSource(request);
+  const assertReadOnly = await guardReadOnlyPmero(page, baseURL);
+  const blocked = [];
+  page.on("console", (message) => {
+    if (/Content.Security.Policy/i.test(message.text())) blocked.push(message.text());
+  });
+  for (const route of ["/", "/projects/derive?exemple=entrepot", "/hotel", "/simulate/hotel-episode", "/projects/hotel/simulation", "/decision-lab?outil=edition", "/espace", "/p-mero"]) {
+    await page.goto(`/#${route}`);
+    await page.reload();
+    await expect(page.locator("h1").first()).toBeAttached();
+    await page.waitForLoadState("networkidle");
+  }
+  expect(blocked).toEqual([]);
+  await page.goto("/404.html");
+  await expect(page.getByRole("heading", { name: "Cette page n’existe pas." })).toBeVisible();
+  expect(await (await request.get("/robots.txt")).text()).toContain("Sitemap: https://pmersion.com/sitemap.xml");
+  expect(await (await request.get("/sitemap.xml")).text()).toContain("<loc>https://pmersion.com/</loc>");
+  assertReadOnly();
+});
