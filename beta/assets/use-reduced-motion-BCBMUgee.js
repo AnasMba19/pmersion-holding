@@ -1,0 +1,1 @@
+import{a,i,o}from"./react-BKIHLpBb.js";import{at as r,ut as t}from"./index-D2uS-2Sv.js";var e=t(r(),1);function n(){!a.current&&i();let[r]=e.useState(o.current);return r}export{n as t};

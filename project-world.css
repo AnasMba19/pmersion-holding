@@ -6,25 +6,43 @@
   font-weight: 600;
   font-display: swap;
 }
-:root {
+/* Valeurs de secours pour la page classique, qui charge ce fichier seul. theme.css les remplace. */
+:where(:root) {
   --font-project-display: "Barlow Condensed", "Arial Narrow", sans-serif;
-  --sector-accent: #a65c35;
-  --scene-ground: #e2deeb;
-  --scene-light: #faf9fc;
-  --scene-mid: #b5accb;
-  --scene-dark: #302943;
-  --scene-line: #777085;
-  --world-paper: #efedf6;
-  --world-ink: #241d35;
-  --world-line: #d1cadf;
-  --scene-roof: #f4f0fa;
-  --scene-front: #c5bbd6;
-  --scene-side: #9587ac;
-  --scene-glass: #8191c4;
-  --scene-edge: #746681;
-  --scene-grid: #c4bbd2;
-  --scene-shadow: #302943;
-  --world-ease: cubic-bezier(0.22, 0.68, 0.25, 1);
+  --action: #245f51;
+  --bg: #edf2e6;
+  --d-action: var(--pub-action);
+  --d-canvas: var(--pub-canvas);
+  --d-line: var(--pub-line);
+  --d-muted: var(--pub-muted);
+  --d-soft: var(--pub-soft);
+  --d-surface: var(--pub-surface);
+  --d-warning: var(--warn);
+  --deep: #245f51;
+  --ink: #163e35;
+  --ink2: #3f6458;
+  --line2: #bfd0c2;
+  --on-deep: #edf2e6;
+  --on-deep2: #b4e0d0;
+  --panel: #f5f8ef;
+  --pub-action: var(--action);
+  --pub-canvas: var(--bg);
+  --pub-ink: var(--ink);
+  --pub-line: var(--line2);
+  --pub-muted: var(--ink2);
+  --pub-soft: var(--raise);
+  --pub-surface: var(--panel);
+  --raise: #e1ebdd;
+  --scene-light: #f5f8ef;
+  --scene-mid: #a9cdbd;
+  --sector-accent: var(--sun);
+  --sun: #e58a5e;
+  --sun-hover: #ec9d76;
+  --sun-ink: #163e35;
+  --warn: #7d4f12;
+  --world-ink: var(--pub-ink);
+  --world-line: var(--pub-line);
+  --world-paper: var(--pub-soft);
 }
 .world-home {
   padding: 44px 0 24px;
@@ -37,14 +55,15 @@
   margin-bottom: 36px;
 }
 .world-heading h1 {
-  font: 600 clamp(52px, 6vw, 72px) / 1.02 var(--font-project-display);
+  font:
+    600 calc(clamp(52px, 6vw, 72px) * var(--display-scale, 1)) / 1.02 var(--font-project-display);
   letter-spacing: -0.015em;
   margin: 0;
   max-width: 800px;
 }
 .world-heading h1 em {
   font-style: normal;
-  color: var(--d-action, #4d3fc4);
+  color: var(--d-action);
 }
 .world-heading .eyebrow {
   margin-bottom: 22px;
@@ -61,7 +80,7 @@
 .world-heading-copy .world-caption {
   font-size: 12px;
   margin-top: 15px;
-  color: var(--muted, #655e73);
+  color: var(--pub-muted);
 }
 .world-studio {
   display: grid;
@@ -82,9 +101,7 @@
   z-index: 1;
 }
 .world-selector > p {
-  font:
-    11px / 1.5 ui-monospace,
-    monospace;
+  font: 11px / 1.5 var(--f-m, ui-monospace, monospace);
   letter-spacing: 0.06em;
   margin-bottom: 20px;
 }
@@ -105,11 +122,11 @@
   cursor: pointer;
 }
 .world-selector button:hover {
-  background: var(--d-line, #e2ddef);
+  background: var(--d-line);
 }
 .world-selector button[aria-pressed="true"] {
   background: var(--world-ink);
-  color: #fff;
+  color: var(--pub-surface);
   border-color: var(--world-ink);
 }
 .world-selector button b {
@@ -142,10 +159,8 @@
   position: absolute;
   left: 24px;
   bottom: 24px;
-  font:
-    10px / 1.6 ui-monospace,
-    monospace;
-  color: var(--d-muted, #655e73);
+  font: 10px / 1.6 var(--f-m, ui-monospace, monospace);
+  color: var(--d-muted);
 }
 .world-model-label::before {
   content: "";
@@ -162,12 +177,12 @@
 }
 .world-context .eyebrow {
   color: var(--world-ink);
-  border-left: 3px solid var(--d-action, #4d3fc4);
+  border-left: 3px solid var(--d-action);
   padding-left: 8px;
   font-size: 11px;
 }
 .world-context h2 {
-  font: 600 38px / 1.04 var(--font-project-display);
+  font: 600 calc(38px * var(--display-scale, 1)) / 1.04 var(--font-project-display);
   margin: 5px 0 18px;
   letter-spacing: 0;
 }
@@ -196,18 +211,18 @@
   font-size: 12px;
   min-height: 44px;
   padding: 9px 13px;
-  background: var(--d-surface, #faf9fc);
+  background: var(--d-surface);
   border: 1px solid var(--world-line);
   color: var(--world-ink);
   cursor: pointer;
 }
 .world-tools button:hover,
 .sector-scene-controls button:hover {
-  background: var(--d-line, #e2ddef);
+  background: var(--d-line);
 }
 .world-tools button[aria-pressed="true"],
 .sector-scene-controls button[aria-pressed="true"] {
-  color: #fff;
+  color: var(--pub-surface);
   background: var(--world-ink);
 }
 .world-tools button:disabled {
@@ -219,7 +234,7 @@
   justify-content: space-between;
   gap: 20px;
   font-size: 11px;
-  color: var(--d-muted, #655e73);
+  color: var(--d-muted);
   padding: 14px 0;
   border-bottom: 1px solid var(--world-line);
 }
@@ -229,7 +244,7 @@
 .sector-detail a:focus-visible,
 .sector-detail button:focus-visible,
 .sector-detail summary:focus-visible {
-  outline: 3px solid #4d3fc4;
+  outline: 3px solid var(--ink);
   outline-offset: 4px;
 }
 #home-project-worlds + .decision-experience {
@@ -239,7 +254,8 @@
   padding-bottom: 30px;
 }
 #home-project-worlds + .decision-experience .decision-intro h2 {
-  font: 600 clamp(46px, 5vw, 75px) / 0.98 var(--font-project-display);
+  font:
+    600 calc(clamp(46px, 5vw, 75px) * var(--display-scale, 1)) / 0.98 var(--font-project-display);
   letter-spacing: 0;
   margin: 0;
 }
@@ -253,10 +269,10 @@
   line-height: 1;
 }
 .section-head h2 {
-  font-size: clamp(46px, 5vw, 76px);
+  font-size: calc(clamp(46px, 5vw, 76px) * var(--display-scale, 1));
 }
 .final-cta h2 {
-  font-size: clamp(48px, 5vw, 76px);
+  font-size: calc(clamp(48px, 5vw, 76px) * var(--display-scale, 1));
 }
 .product-shell :where(h1),
 .product-shell .lab-heading h1,
@@ -267,7 +283,7 @@
   line-height: 1.02;
 }
 .product-shell :where(.lab-heading h1, .discovery-hero h1) {
-  font-size: clamp(40px, 4.8vw, 64px);
+  font-size: calc(clamp(40px, 4.8vw, 64px) * var(--display-scale, 1));
 }
 .product-shell
   :where(.lab-heading h2, .discovery-section-label h2, .sector-catalog h2, .sector-detail h2) {
@@ -297,9 +313,9 @@
   margin-top: 0;
   background: linear-gradient(
     90deg,
-    var(--d-action, #4d3fc4) 0 60%,
-    #bfb3db 60% 80%,
-    var(--d-warning, #a65c35) 80%
+    var(--d-action) 0 60%,
+    var(--scene-mid) 60% 80%,
+    var(--d-warning) 80%
   );
 }
 .sector-catalog,
@@ -308,7 +324,7 @@
 }
 .sector-catalog header h1,
 .sector-detail header h1 {
-  font-size: clamp(42px, 5.5vw, 68px);
+  font-size: calc(clamp(42px, 5.5vw, 68px) * var(--display-scale, 1));
   max-width: 920px;
   margin: 12px 0 22px;
 }
@@ -344,7 +360,7 @@
   transform: translateY(-6px);
 }
 .sector-card h2 {
-  font-size: 38px;
+  font-size: calc(38px * var(--display-scale, 1));
   margin: 8px 0 12px;
 }
 .sector-card p {
@@ -387,38 +403,7 @@
 .sector-scene-caption {
   font-size: 12px;
   line-height: 1.8;
-  color: var(--d-muted, #655e73);
-}
-.sector-challenge {
-  display: grid;
-  grid-template-columns: 1fr 1.5fr;
-  gap: 35px;
-  margin: 45px 0;
-  padding: 35px 0;
-  border-block: 1px solid var(--world-line);
-}
-.sector-challenge h2 {
-  font-size: 42px;
-  margin: 0;
-}
-.sector-challenge p {
-  margin-top: 0;
-  line-height: 1.8;
-}
-.sector-questions {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  margin: 25px 0 45px;
-}
-.sector-questions article {
-  padding: 22px;
-  border-top: 3px solid var(--d-action, #4d3fc4);
-  background: var(--d-canvas, #f5f3fa);
-}
-.sector-questions h3 {
-  font-size: 18px;
-  line-height: 1.5;
+  color: var(--d-muted);
 }
 .sector-documents {
   margin: 32px 0;
@@ -439,12 +424,12 @@
   max-width: 860px;
 }
 .sector-documents details[open] {
-  background: var(--d-soft, #efedf6);
+  background: var(--d-soft);
 }
 .sector-detail :where(.sector-limits, .sector-boundary, .sector-cta) {
   padding: 26px;
-  background: var(--d-soft, #efedf6);
-  border-left: 3px solid var(--d-action, #4d3fc4);
+  background: var(--d-soft);
+  border-left: 3px solid var(--d-action);
   line-height: 1.8;
   margin: 35px 0;
 }
@@ -481,7 +466,7 @@
     font-size: 14px;
   }
   .world-context h2 {
-    font-size: 38px;
+    font-size: calc(38px * var(--display-scale, 1));
   }
   .world-selector {
     padding-left: 16px;
@@ -506,7 +491,7 @@
     gap: 22px;
   }
   .world-heading h1 {
-    font-size: clamp(40px, 10vw, 44px);
+    font-size: calc(clamp(40px, 10vw, 44px) * var(--display-scale, 1));
   }
   .world-heading-copy {
     max-width: 560px;
@@ -567,16 +552,8 @@
   .sector-card {
     padding: 20px;
   }
-  .sector-questions {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-  .sector-challenge {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
   .sector-detail header h1 {
-    font-size: 58px;
+    font-size: calc(58px * var(--display-scale, 1));
   }
   .sector-detail h2 {
     font-size: 36px;
@@ -633,11 +610,9 @@ html[data-motion="reduced"] .sector-card .sector-scene {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  font:
-    10px / 1.6 ui-monospace,
-    monospace;
+  font: 10px / 1.6 var(--f-m, ui-monospace, monospace);
   letter-spacing: 0.04em;
-  color: var(--d-muted, #655e73);
+  color: var(--d-muted);
 }
 .sector-model-controls {
   display: flex;
@@ -648,15 +623,13 @@ html[data-motion="reduced"] .sector-card .sector-scene {
   border: 0;
 }
 .sector-model-controls legend {
-  font:
-    11px / 1.6 ui-monospace,
-    monospace;
+  font: 11px / 1.6 var(--f-m, ui-monospace, monospace);
   margin-bottom: 10px;
 }
 .sector-model-caption {
   line-height: 1.8;
   font-size: 12px;
-  color: var(--d-muted, #655e73);
+  color: var(--d-muted);
 }
 .sector-model-caption p {
   margin: 6px 0;
@@ -668,10 +641,8 @@ html[data-motion="reduced"] .sector-card .sector-scene {
   max-height: 540px;
 }
 .sector-kicker {
-  font:
-    11px / 1.8 ui-monospace,
-    monospace;
-  color: var(--d-muted, #655e73);
+  font: 11px / 1.8 var(--f-m, ui-monospace, monospace);
+  color: var(--d-muted);
   letter-spacing: 0.055em;
 }
 .sector-card-action {
@@ -681,32 +652,6 @@ html[data-motion="reduced"] .sector-card .sector-scene {
   font-weight: 700;
   padding-top: 15px;
   border-top: 1px solid var(--world-line);
-}
-.sector-detail .sector-challenge {
-  display: block;
-}
-.sector-detail .sector-challenge h2 {
-  max-width: 900px;
-  margin-bottom: 22px;
-}
-.sector-questions {
-  list-style: none;
-  padding: 0;
-}
-.sector-questions li {
-  padding: 22px;
-  border-top: 2px solid var(--sector-accent);
-  background: var(--d-soft, #efedf6);
-}
-.sector-questions li > span {
-  color: var(--d-muted, #655e73);
-  font:
-    12px ui-monospace,
-    monospace;
-}
-.sector-questions li p {
-  font-size: 15px;
-  line-height: 1.8;
 }
 .sector-document summary {
   display: flex;
@@ -721,7 +666,7 @@ html[data-motion="reduced"] .sector-card .sector-scene {
   display: block;
 }
 .sector-document small {
-  color: var(--d-muted, #655e73);
+  color: var(--d-muted);
   font-size: 11px;
   font-weight: 400;
 }
@@ -729,9 +674,7 @@ html[data-motion="reduced"] .sector-card .sector-scene {
   font-size: 16px;
 }
 .sector-document-index {
-  font:
-    13px ui-monospace,
-    monospace;
+  font: 13px var(--f-m, ui-monospace, monospace);
 }
 .sector-document-mark {
   font-size: 26px;
@@ -747,11 +690,11 @@ html[data-motion="reduced"] .sector-card .sector-scene {
   align-items: center;
   margin: 35px 0;
   padding: 32px;
-  background: #241d35;
-  color: #f6f3fc;
+  background: var(--deep);
+  color: var(--on-deep);
 }
 .sector-transfer .sector-kicker {
-  color: #d6cdeb;
+  color: var(--on-deep2);
 }
 .sector-transfer h2 {
   margin-top: 8px;
@@ -766,15 +709,15 @@ html[data-motion="reduced"] .sector-card .sector-scene {
   gap: 14px;
   align-items: center;
   min-height: 50px;
-  color: #302943;
-  background: var(--d-soft, #efedf6);
+  color: var(--sun-ink);
+  background: var(--sun);
   text-decoration: none;
   padding: 14px 18px;
   font-size: 14px;
   font-weight: 700;
 }
 .sector-workshop-link:hover {
-  background: var(--d-soft, #e1d9f0);
+  background: var(--sun-hover);
 }
 .sector-next {
   display: flex;
@@ -784,10 +727,10 @@ html[data-motion="reduced"] .sector-card .sector-scene {
   margin-top: 28px;
 }
 .product-shell .sector-transfer h2 {
-  color: #f6f3fc;
+  color: var(--on-deep);
 }
 .product-shell .sector-transfer p {
-  color: var(--d-soft, #e1d9f0);
+  color: var(--on-deep2);
 }
 .sector-next a {
   min-height: 44px;
@@ -806,9 +749,6 @@ html[data-motion="reduced"] .sector-card .sector-scene {
   }
   .sector-workshop-link {
     justify-self: start;
-  }
-  .sector-detail .sector-challenge h2 {
-    font-size: 35px;
   }
   .sector-model-controls button {
     flex: 1 1 130px;
@@ -882,7 +822,7 @@ html[data-motion="reduced"] .sector-card .sector-scene {
   font-weight: 700;
 }
 .world-coverage {
-  border-left: 3px solid var(--d-action, #4d3fc4);
+  border-left: 3px solid var(--d-action);
   padding-left: 10px;
   font-size: 12px;
   font-weight: 700;
@@ -932,36 +872,6 @@ html[data-motion="reduced"] .sector-card .sector-scene {
   font-size: 14px;
   font-weight: 700;
 }
-.project-domain-directory {
-  margin-bottom: 60px;
-}
-.project-domain-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  border: 1px solid var(--world-line);
-  background: var(--world-line);
-}
-.project-domain-grid a {
-  display: grid;
-  align-content: start;
-  gap: 14px;
-  padding: 23px;
-  background: var(--scene-light);
-  color: var(--world-ink);
-  text-decoration: none;
-  border-left: 3px solid var(--d-action, #4d3fc4);
-}
-.project-domain-grid a:hover {
-  background: var(--world-paper);
-}
-.project-domain-grid strong {
-  font-size: 16px;
-}
-.project-domain-grid span,
-.project-domain-grid small {
-  font-size: 12px;
-}
 .world-zoomed .sector-scene {
   transform: scale(1.22);
 }
@@ -970,9 +880,6 @@ html[data-motion="reduced"] .sector-card .sector-scene {
   padding: 24px 36px 50px;
 }
 @media (max-width: 1000px) {
-  .project-domain-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .world-interface-reading {
     grid-template-columns: 1fr;
     gap: 16px;
@@ -982,9 +889,6 @@ html[data-motion="reduced"] .sector-card .sector-scene {
   .project-world-fields {
     grid-template-columns: 1fr;
     gap: 16px;
-  }
-  .project-domain-grid {
-    grid-template-columns: 1fr;
   }
   .project-world-chooser {
     padding: 20px;
@@ -1007,7 +911,7 @@ html[data-motion="reduced"] .sector-card .sector-scene {
 }
 @media (max-width: 760px) {
   .world-heading h1 {
-    font-size: clamp(40px, 10vw, 44px);
+    font-size: calc(clamp(40px, 10vw, 44px) * var(--display-scale, 1));
   }
   .world-heading-copy p {
     font-size: 14px;
@@ -1084,7 +988,7 @@ html[data-motion="reduced"] .sector-card .sector-scene {
 .context-map .sector-model-caption {
   padding: 24px;
   background: var(--scene-light);
-  border-left: 3px solid var(--d-action, #4d3fc4);
+  border-left: 3px solid var(--d-action);
 }
 .context-map .sector-model-caption strong {
   font-family: var(--font-project-display);

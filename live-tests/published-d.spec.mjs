@@ -19,13 +19,13 @@ async function verifyQuotaFallback(panel, request, info) {
 test("production P-Mero verifies a real reply or the explicit exhausted-quota fallback", async ({ page, request }, info) => {
   test.skip(info.project.name !== "live-desktop-1280", "One inference per release keeps the visitor budget bounded.");
   await exactSource(request);
-  await page.goto("/beta/#/simulate");
-  const simulation = page.getByRole("region", { name: "Simulate", exact: true });
+  await page.goto("/beta/?workspace=d#/simulate");
+  const simulation = page.getByRole("region", { name: "S’entraîner", exact: true });
   await expect(simulation.getByText("J58", { exact: true })).toBeVisible();
   await simulation.getByText("Assistant PMersion · Aide locale", { exact: true }).click();
   await simulation.getByRole("button", { name: "Ouvrir P-Mero", exact: true }).click();
   const panel = page.getByRole("region", { name: "P-Mero", exact: true });
-  await expect(panel.getByText("Contexte de l’écran · Simulate")).toBeVisible();
+  await expect(panel.getByText("Contexte de l’écran · S’entraîner")).toBeVisible();
   const availability = panel.locator(".d-pmero-status");
   await expect(availability).toHaveAttribute("data-state", /^(ready|exhausted)$/);
   if (await availability.getAttribute("data-state") === "exhausted") {

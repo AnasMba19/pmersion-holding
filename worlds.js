@@ -1,4 +1,4 @@
-//#region packages/content/project-taxonomy.ts
+// packages/content/project-taxonomy.ts
 var e = [
 	{
 		id: "cadrage",
@@ -885,13 +885,8 @@ function o(t, o, s) {
 		context: d.context ?? u.context
 	};
 }
-function s(e, t, n) {
-	let r = o(e, t, n);
-	return `/univers/${r.family.id}?environnement=${r.environment.id}&phase=${r.phase.id}`;
-}
-//#endregion
-//#region packages/ui/sector-scene.ts
-var c = [
+// packages/ui/sector-scene.ts
+var s = [
 	"construction",
 	"nucleaire",
 	"robotique",
@@ -899,7 +894,7 @@ var c = [
 	"industrie",
 	"services-sante",
 	"interfaces"
-], l = {
+], c = {
 	construction: [
 		[
 			-70,
@@ -1020,16 +1015,16 @@ var c = [
 		]
 	]
 };
-function u(e, t = -35, n = !1) {
-	if (!c.includes(e) || !Number.isFinite(t) || Math.abs(t) > 3600 || typeof n != "boolean") throw RangeError("INVALID_SCENE_ANNOTATION");
+function l(e, t = -35, n = !1) {
+	if (!s.includes(e) || !Number.isFinite(t) || Math.abs(t) > 3600 || typeof n != "boolean") throw RangeError("INVALID_SCENE_ANNOTATION");
 	let r = t * Math.PI / 180;
-	return (l[e] ?? []).map(([e, t, i], a) => ({
+	return (c[e] ?? []).map(([e, t, i], a) => ({
 		number: a + 1,
 		x: 380 + (e * Math.cos(r) - t * Math.sin(r)) * 1.55,
 		y: 350 + ((e * Math.sin(r) + t * Math.cos(r)) * .42 - (i + (n && a < 2 ? 20 : 0)) * .9) * 1.55
 	}));
 }
-var d = {
+var u = {
 	roof: "var(--scene-roof, #e5eadc)",
 	front: "var(--scene-front, #a8bba8)",
 	side: "var(--scene-side, #647e6b)",
@@ -1038,8 +1033,8 @@ var d = {
 	glass: "var(--scene-glass, #86aaa3)",
 	light: "var(--scene-light, #f2f2df)"
 };
-function f(e, t = {}) {
-	if (!c.includes(e)) throw RangeError("UNKNOWN_SECTOR_SCENE");
+function d(e, t = {}) {
+	if (!s.includes(e)) throw RangeError("UNKNOWN_SECTOR_SCENE");
 	let n = t.angle ?? -35;
 	if (!Number.isFinite(n) || Math.abs(n) > 3600) throw RangeError("INVALID_SCENE_ANGLE");
 	if (t.exploded !== void 0 && typeof t.exploded != "boolean") throw RangeError("INVALID_SCENE_EXPLODED");
@@ -1049,18 +1044,18 @@ function f(e, t = {}) {
 		2,
 		3
 	].includes(t.focused)) throw RangeError("INVALID_SCENE_FOCUS");
-	let r = n * Math.PI / 180, i = Math.cos(r), a = Math.sin(r), o = t.exploded ? 20 : 0, s = [], l = ([e, t, n]) => (e * a + t * i) * .9 + n * .42, f = ([e, t, n]) => [380 + (e * i - t * a) * 1.55, 350 + ((e * a + t * i) * .42 - n * .9) * 1.55], p = (e) => f(e).map((e) => Number(e.toFixed(2))).join(","), m = (e, t) => s.push({
+	let r = n * Math.PI / 180, i = Math.cos(r), a = Math.sin(r), o = t.exploded ? 20 : 0, c = [], d = ([e, t, n]) => (e * a + t * i) * .9 + n * .42, f = ([e, t, n]) => [380 + (e * i - t * a) * 1.55, 350 + ((e * a + t * i) * .42 - n * .9) * 1.55], p = (e) => f(e).map((e) => Number(e.toFixed(2))).join(","), m = (e, t) => c.push({
 		points: e,
 		tone: t,
-		depth: e.reduce((e, t) => e + l(t), 0) / e.length
+		depth: e.reduce((e, t) => e + d(t), 0) / e.length
 	});
-	function h(e, t = d.front) {
+	function h(e, t = u.front) {
 		m([
 			e[0],
 			e[1],
 			e[2],
 			e[3]
-		], d.side), m([
+		], u.side), m([
 			e[0],
 			e[1],
 			e[5],
@@ -1070,7 +1065,7 @@ function f(e, t = {}) {
 			e[2],
 			e[6],
 			e[5]
-		], d.side), m([
+		], u.side), m([
 			e[2],
 			e[3],
 			e[7],
@@ -1080,14 +1075,14 @@ function f(e, t = {}) {
 			e[0],
 			e[4],
 			e[7]
-		], d.side), m([
+		], u.side), m([
 			e[4],
 			e[5],
 			e[6],
 			e[7]
-		], t === d.front ? d.roof : t);
+		], t === u.front ? u.roof : t);
 	}
-	function g(e, t, n, r, i, a, o = d.front) {
+	function g(e, t, n, r, i, a, o = u.front) {
 		h([
 			[
 				e,
@@ -1131,7 +1126,7 @@ function f(e, t = {}) {
 			]
 		], o);
 	}
-	function _(e, t, n, r, i, a = d.front) {
+	function _(e, t, n, r, i, a = u.front) {
 		let o = [], s = [];
 		for (let a = 0; a < 20; a++) {
 			let c = a * Math.PI / 10;
@@ -1150,8 +1145,8 @@ function f(e, t = {}) {
 			o[(e + 1) % 20],
 			s[(e + 1) % 20],
 			s[e]
-		], e % 4 == 0 ? d.side : a);
-		m(s, d.roof);
+		], e % 4 == 0 ? u.side : a);
+		m(s, u.roof);
 	}
 	function v(e, t, n, r) {
 		for (let i = 0; i < 6; i++) for (let a = 0; a < 20; a++) {
@@ -1168,10 +1163,10 @@ function f(e, t = {}) {
 				o(i, a + 1),
 				o(i + 1, a + 1),
 				o(i + 1, a)
-			], i % 2 ? d.roof : d.front);
+			], i % 2 ? u.roof : u.front);
 		}
 	}
-	function y(e, t, n, r = d.accent) {
+	function y(e, t, n, r = u.accent) {
 		let i = t[0] - e[0], a = t[2] - e[2], o = Math.hypot(i, a) || 1, s = -a / o * n / 2, c = i / o * n / 2, l = n / 2;
 		h([
 			[
@@ -1216,8 +1211,8 @@ function f(e, t = {}) {
 			]
 		], r);
 	}
-	g(-175, -118, -9, 350, 236, 9, d.roof);
-	let b = s.splice(0);
+	g(-175, -118, -9, 350, 236, 9, u.roof);
+	let b = c.splice(0);
 	if (e === "construction") {
 		for (let e of [
 			0,
@@ -1229,27 +1224,27 @@ function f(e, t = {}) {
 				-94,
 				-20,
 				54
-			]) for (let n of [-56, 40]) g(e, n, t + 6, 6, 6, 34, d.light);
+			]) for (let n of [-56, 40]) g(e, n, t + 6, 6, 6, 34, u.light);
 			if (e > 0) {
-				g(-85, -61, t - 29, 130, 2, 23, d.glass);
+				g(-85, -61, t - 29, 130, 2, 23, u.glass);
 				for (let e of [
 					-83,
 					-50,
 					-17,
 					16,
 					47
-				]) g(e, -63, t - 30, 2, 4, 26, d.dark);
+				]) g(e, -63, t - 30, 2, 4, 26, u.dark);
 			}
 		}
-		g(-105, -67, 90 + o * 2, 176, 120, 6, d.accent), g(84, -45, 0, 48, 75, 4, d.side);
-		for (let e = 0; e < 5; e++) g(83 + e * 8, -45, 4 + e * 3, 8, 75, 3, d.light);
-		g(-122, 65, 0, 235, 5, 3, d.dark);
+		g(-105, -67, 90 + o * 2, 176, 120, 6, u.accent), g(84, -45, 0, 48, 75, 4, u.side);
+		for (let e = 0; e < 5; e++) g(83 + e * 8, -45, 4 + e * 3, 8, 75, 3, u.light);
+		g(-122, 65, 0, 235, 5, 3, u.dark);
 	} else if (e === "nucleaire") {
-		_(-67, -8, 0, 43, 65, d.front), v(-67, -8, 65 + o, 43), g(-10, -54, 0, 130, 90, 47), g(-14, -58, 47 + o, 138, 98, 7, d.accent);
-		for (let e = 0; e < 6; e++) g(3 + e * 18, -57, 12, 10, 3, 20, d.glass);
-		g(36, 51, 0, 74, 35, 30, d.front), g(32, 48, 30, 82, 41, 4, d.roof), _(-130, 61, 0, 12, 28, d.dark), _(-97, 66, 0, 10, 22, d.front), g(-145, -96, 0, 277, 4, 6, d.dark);
+		_(-67, -8, 0, 43, 65, u.front), v(-67, -8, 65 + o, 43), g(-10, -54, 0, 130, 90, 47), g(-14, -58, 47 + o, 138, 98, 7, u.accent);
+		for (let e = 0; e < 6; e++) g(3 + e * 18, -57, 12, 10, 3, 20, u.glass);
+		g(36, 51, 0, 74, 35, 30, u.front), g(32, 48, 30, 82, 41, 4, u.roof), _(-130, 61, 0, 12, 28, u.dark), _(-97, 66, 0, 10, 22, u.front), g(-145, -96, 0, 277, 4, 6, u.dark);
 	} else if (e === "robotique") {
-		g(-130, -76, 0, 246, 148, 7, d.dark), g(-115, -59, 9, 53, 48, 12, d.front), _(-89, -35, 21, 15, 14, d.accent), y([
+		g(-130, -76, 0, 246, 148, 7, u.dark), g(-115, -59, 9, 53, 48, 12, u.front), _(-89, -35, 21, 15, 14, u.accent), y([
 			-89,
 			-35,
 			35
@@ -1257,7 +1252,7 @@ function f(e, t = {}) {
 			-50,
 			-35,
 			93 + o
-		], 17), _(-50, -35, 89 + o, 12, 11, d.dark), y([
+		], 17), _(-50, -35, 89 + o, 12, 11, u.dark), y([
 			-50,
 			-35,
 			98 + o
@@ -1273,24 +1268,24 @@ function f(e, t = {}) {
 			25,
 			-35,
 			49
-		], 10, d.dark), g(21, -45, 34, 5, 5, 18, d.accent), g(21, -29, 34, 5, 5, 18, d.accent), g(-15, -20, 9, 118, 35, 11, d.front);
-		for (let e = 0; e < 11; e++) g(-11 + e * 10, -22, 20, 5, 39, 3, d.dark);
+		], 10, u.dark), g(21, -45, 34, 5, 5, 18, u.accent), g(21, -29, 34, 5, 5, 18, u.accent), g(-15, -20, 9, 118, 35, 11, u.front);
+		for (let e = 0; e < 11; e++) g(-11 + e * 10, -22, 20, 5, 39, 3, u.dark);
 		for (let e of [
 			4,
 			51,
 			88
-		]) g(e, -15, 24, 13, 22, 12, d.accent);
-		for (let e of [-130, 110]) for (let t of [-76, 67]) g(e, t, 7, 4, 4, 110, d.dark);
-		for (let e of [-76, 67]) g(-130, e, 117 + o, 244, 4, 4, d.front);
-		for (let e of [-130, 110]) g(e, -76, 117 + o, 4, 147, 4, d.front);
-		g(132, -55, 0, 22, 24, 47, d.front), g(132, -57, 31, 20, 2, 12, d.glass);
+		]) g(e, -15, 24, 13, 22, 12, u.accent);
+		for (let e of [-130, 110]) for (let t of [-76, 67]) g(e, t, 7, 4, 4, 110, u.dark);
+		for (let e of [-76, 67]) g(-130, e, 117 + o, 244, 4, 4, u.front);
+		for (let e of [-130, 110]) g(e, -76, 117 + o, 4, 147, 4, u.front);
+		g(132, -55, 0, 22, 24, 47, u.front), g(132, -57, 31, 20, 2, 12, u.glass);
 	} else if (e === "si-data") {
 		for (let e = 0; e < 2; e++) for (let t = 0; t < 3; t++) {
 			let n = -104 + t * 69, r = -68 + e * 86, i = t === 1 ? o : 0;
-			g(n, r, i, 40, 40, 91, d.dark), g(n - 2, r - 2, i + 91, 44, 44, 3, d.accent);
-			for (let e = 0; e < 6; e++) g(n + 4, r - 2, i + 9 + e * 12, 30, 2, 7, d.front), g(n + 27, r - 3, i + 11 + e * 12, 3, 1, 3, d.accent);
+			g(n, r, i, 40, 40, 91, u.dark), g(n - 2, r - 2, i + 91, 44, 44, 3, u.accent);
+			for (let e = 0; e < 6; e++) g(n + 4, r - 2, i + 9 + e * 12, 30, 2, 7, u.front), g(n + 27, r - 3, i + 11 + e * 12, 3, 1, 3, u.accent);
 		}
-		for (let e = 0; e < 3; e++) g(-110 + e * 69, -105, 1, 8, 207, 2, d.accent);
+		for (let e = 0; e < 3; e++) g(-110 + e * 69, -105, 1, 8, 207, 2, u.accent);
 	} else if (e === "industrie") {
 		g(-113, -59, 0, 199, 108, 48);
 		for (let e = 0; e < 4; e++) {
@@ -1316,7 +1311,7 @@ function f(e, t = {}) {
 					54,
 					48 + o
 				]
-			], d.roof), m([
+			], u.roof), m([
 				[
 					t + 40,
 					-63,
@@ -1337,21 +1332,21 @@ function f(e, t = {}) {
 					54,
 					71 + o
 				]
-			], d.glass);
+			], u.glass);
 		}
 		for (let e of [
 			-96,
 			-45,
 			6,
 			57
-		]) g(e, -62, 5, 27, 3, 30, d.dark);
-		_(118, 17, 0, 17, 79, d.front), _(118, 65, 0, 17, 64, d.accent), g(-120, 78, 0, 197, 22, 4, d.dark);
+		]) g(e, -62, 5, 27, 3, 30, u.dark);
+		_(118, 17, 0, 17, 79, u.front), _(118, 65, 0, 17, 64, u.accent), g(-120, 78, 0, 197, 22, 4, u.dark);
 		for (let e of [
 			-95,
 			-47,
 			1,
 			49
-		]) g(e, 78, 4, 29, 22, 18, d.front);
+		]) g(e, 78, 4, 29, 22, 18, u.front);
 	} else if (e === "interfaces") {
 		for (let [e, t, n] of [
 			[
@@ -1370,16 +1365,16 @@ function f(e, t = {}) {
 				40
 			]
 		]) {
-			g(e ?? 0, t ?? 0, 0, 50, 50, (n ?? 40) + o, d.front), g((e ?? 0) - 3, (t ?? 0) - 3, (n ?? 40) + o, 56, 56, 5, d.accent);
-			for (let n = 0; n < 3; n++) g((e ?? 0) + 5, (t ?? 0) - 2, 10 + n * 12, 34, 3, 4, d.glass);
+			g(e ?? 0, t ?? 0, 0, 50, 50, (n ?? 40) + o, u.front), g((e ?? 0) - 3, (t ?? 0) - 3, (n ?? 40) + o, 56, 56, 5, u.accent);
+			for (let n = 0; n < 3; n++) g((e ?? 0) + 5, (t ?? 0) - 2, 10 + n * 12, 34, 3, 4, u.glass);
 		}
-		g(-98, -23, 3, 100, 5, 5, d.dark), g(-2, -23, 3, 5, 66, 5, d.dark), g(0, 39, 3, 102, 5, 5, d.dark), g(98, -27, 3, 5, 71, 5, d.dark);
+		g(-98, -23, 3, 100, 5, 5, u.dark), g(-2, -23, 3, 5, 66, 5, u.dark), g(0, 39, 3, 102, 5, 5, u.dark), g(98, -27, 3, 5, 71, 5, u.dark);
 	} else {
-		g(-118, -62, 0, 184, 90, 53), g(-123, -67, 53 + o, 194, 100, 6, d.roof), g(-48, 28, 0, 72, 65, 28, d.front), g(-52, 25, 28 + o, 80, 71, 5, d.accent);
-		for (let e = 0; e < 2; e++) for (let t = 0; t < 7; t++) g(-108 + t * 23, -65, 11 + e * 23, 14, 3, 14, d.glass);
-		g(-32, 91, 0, 39, 3, 21, d.glass), g(-42, 98, 0, 60, 12, 3, d.light);
-		for (let e of [100, 132]) _(e, -55, 0, 3, 23, d.dark), v(e, -55, 21, 17);
-		g(93, 13, 0, 50, 50, 4, d.dark), g(104, 24, 4, 27, 27, 20, d.front);
+		g(-118, -62, 0, 184, 90, 53), g(-123, -67, 53 + o, 194, 100, 6, u.roof), g(-48, 28, 0, 72, 65, 28, u.front), g(-52, 25, 28 + o, 80, 71, 5, u.accent);
+		for (let e = 0; e < 2; e++) for (let t = 0; t < 7; t++) g(-108 + t * 23, -65, 11 + e * 23, 14, 3, 14, u.glass);
+		g(-32, 91, 0, 39, 3, 21, u.glass), g(-42, 98, 0, 60, 12, 3, u.light);
+		for (let e of [100, 132]) _(e, -55, 0, 3, 23, u.dark), v(e, -55, 21, 17);
+		g(93, 13, 0, 50, 50, 4, u.dark), g(104, 24, 4, 27, 27, 20, u.front);
 	}
 	let x = [];
 	for (let e = -150; e <= 150; e += 30) x.push(`<path d="M${p([
@@ -1399,7 +1394,7 @@ function f(e, t = {}) {
 		e * .65,
 		1
 	])}"/>`);
-	let S = b.sort((e, t) => e.depth - t.depth).map((e) => `<polygon points="${e.points.map(p).join(" ")}" fill="${e.tone}"/>`).join(""), C = s.sort((e, t) => e.depth - t.depth).map((e) => `<polygon points="${e.points.map(p).join(" ")}" fill="${e.tone}"/>`).join(""), w = (e, t) => `<path d="M${p(e)}L${p(t)}"/>`, T = t.annotated ? u(e, n, t.exploded).map((e) => `<g data-scene-interface="${e.number}" transform="translate(${e.x.toFixed(2)} ${e.y.toFixed(2)})"><circle r="${t.focused === e.number ? 20 : 16}" fill="${t.focused === e.number ? d.accent : d.dark}" stroke="${d.light}" stroke-width="2"/><text text-anchor="middle" dy="5" fill="${d.light}" font-family="sans-serif" font-size="15" font-weight="700">${e.number}</text></g>`).join("") : "";
+	let S = b.sort((e, t) => e.depth - t.depth).map((e) => `<polygon points="${e.points.map(p).join(" ")}" fill="${e.tone}"/>`).join(""), C = c.sort((e, t) => e.depth - t.depth).map((e) => `<polygon points="${e.points.map(p).join(" ")}" fill="${e.tone}"/>`).join(""), w = (e, t) => `<path d="M${p(e)}L${p(t)}"/>`, T = t.annotated ? l(e, n, t.exploded).map((e) => `<g data-scene-interface="${e.number}" transform="translate(${e.x.toFixed(2)} ${e.y.toFixed(2)})"><circle r="${t.focused === e.number ? 20 : 16}" fill="${t.focused === e.number ? u.accent : u.dark}" stroke="${u.light}" stroke-width="2"/><text text-anchor="middle" dy="5" fill="${u.light}" font-family="sans-serif" font-size="15" font-weight="700">${e.number}</text></g>`).join("") : "";
 	return `<svg class="sector-scene" data-sector-scene="${e}" viewBox="0 0 760 520" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><ellipse cx="380" cy="399" rx="242" ry="65" fill="var(--scene-shadow, #21392b)" opacity=".09"/>${S}<g class="sector-scene__grid" fill="none" stroke="var(--scene-grid, #a5b9a5)" stroke-width=".7">${x.join("")}</g><g class="sector-scene__model" stroke="var(--scene-edge, #43634e)" stroke-width=".65" stroke-linejoin="round">${C}</g><g class="sector-scene__dimensions" fill="none" stroke="var(--sector-accent, #b96b39)" stroke-width="1" opacity=".7">${w([
 		-174,
 		138,
@@ -1450,25 +1445,24 @@ function f(e, t = {}) {
 		0
 	])}</g>${T}</svg>`;
 }
-//#endregion
-//#region packages/ui/sector-home.ts
-var p = {
+// packages/ui/sector-home.ts
+var f = {
 	families: t.length,
 	examples: t.reduce((e, t) => e + t.environments.length, 0),
 	classification: "NACE Rev. 2.1",
 	playable: ["construction/hotel/realisation"]
-}, m = (e, t) => e.map((e) => `<option value="${e.id}"${e.id === t ? " selected" : ""}>${e.title}</option>`).join(""), h = (e) => `<ol class="context-map" aria-label="Interfaces du projet"><li><span>01 / OBJET</span><strong>${e.environment.title}</strong><p>${e.environment.object}</p></li><li><span>02 / DÉPENDANCE</span><strong>Relier les acteurs</strong><p>${e.environment.interface}</p></li><li><span>03 / ACCEPTATION</span><strong>Vérifier avant de livrer</strong><p>${e.environment.acceptance}</p></li></ol>`;
-function g() {
+}, p = (e, t) => e.map((e) => `<option value="${e.id}"${e.id === t ? " selected" : ""}>${e.title}</option>`).join(""), m = (e) => `<ol class="context-map" aria-label="Interfaces du projet"><li><span>01 / OBJET</span><strong>${e.environment.title}</strong><p>${e.environment.object}</p></li><li><span>02 / DÉPENDANCE</span><strong>Relier les acteurs</strong><p>${e.environment.interface}</p></li><li><span>03 / ACCEPTATION</span><strong>Vérifier avant de livrer</strong><p>${e.environment.acceptance}</p></li></ol>`;
+function h() {
 	let n = o();
 	return `<section class="world-home wrap" aria-labelledby="world-home-title">
   <div class="world-heading"><div><p class="eyebrow">PMERSION / STUDIO DE DÉCISION</p><h1 id="world-home-title">Voyez le projet.<br><em>Défendez votre décision.</em></h1></div><div class="world-heading-copy"><p>Un fournisseur en retard. Un budget à préserver. Un jalon à défendre. Examinez les pièces, comparez les plans et voyez ce que votre choix change.</p><a class="world-context-link" href="/beta/#/mission/construction">Commencer la mission Hôtel →</a><p class="world-caption">Sans compte · Cas fictifs · Sauvegarde sur votre navigateur</p></div></div>
   <div class="world-studio" style="--sector-accent:${n.family.accent}">
     <div class="world-selector"><p>CHOISISSEZ VOTRE CONTEXTE</p><div class="world-hierarchy">
-      <label for="home-domain">Secteur d’activité<select id="home-domain" aria-label="Secteur d’activité" data-world-family disabled>${m(t, n.family.id)}</select></label>
-      <label for="home-environment">Type de projet<select id="home-environment" aria-label="Type de projet" data-world-environment disabled>${m(n.family.environments, n.environment.id)}</select></label>
-      <label for="home-phase">Phase du projet<select id="home-phase" aria-label="Phase du projet" data-world-phase disabled>${m(e, n.phase.id)}</select></label>
+      <label for="home-domain">Secteur d’activité<select id="home-domain" aria-label="Secteur d’activité" data-world-family disabled>${p(t, n.family.id)}</select></label>
+      <label for="home-environment">Type de projet<select id="home-environment" aria-label="Type de projet" data-world-environment disabled>${p(n.family.environments, n.environment.id)}</select></label>
+      <label for="home-phase">Phase du projet<select id="home-phase" aria-label="Phase du projet" data-world-phase disabled>${p(e, n.phase.id)}</select></label>
     </div><p data-world-selection-summary>${n.family.title} · ${n.environment.title}</p></div>
-    <div class="world-model" id="world-home-model"><div data-world-scene aria-hidden="true">${f("construction", {
+    <div class="world-model" id="world-home-model"><div data-world-scene aria-hidden="true">${d("construction", {
 		annotated: !0,
 		focused: 1
 	})}</div><span class="world-model-label" data-world-model-label>HÔTEL / MAQUETTE ILLUSTRATIVE</span></div>
@@ -1478,24 +1472,24 @@ function g() {
   <noscript><p>Le cas et ses pièces restent accessibles dans <a href="/beta/#/mission/construction">la mission Hôtel</a>. La sélection interactive nécessite JavaScript.</p></noscript>
   </section>`;
 }
-function _(e) {
-	let t = o(), n = -35, r = !1, i = 1, a = 0, c = !1, l, u = e.querySelector("[data-world-scene]"), d = e.querySelector(".world-studio"), p = e.querySelector("[data-world-family]"), g = e.querySelector("[data-world-environment]"), _ = e.querySelector("[data-world-phase]"), v = e.querySelector("[data-world-turn]"), y = e.querySelector("[data-world-explode]"), b = e.querySelector("[data-world-open]"), x = [...e.querySelectorAll("[data-world-interface]")];
-	if (!u || !d || !p || !g || !_ || !v || !y || !b) return () => {};
-	let S = () => {
+function g(e) {
+	let t = o(), n = -35, r = !1, i = 1, a = 0, s = !1, c, l = e.querySelector("[data-world-scene]"), u = e.querySelector(".world-studio"), f = e.querySelector("[data-world-family]"), h = e.querySelector("[data-world-environment]"), g = e.querySelector("[data-world-phase]"), _ = e.querySelector("[data-world-turn]"), v = e.querySelector("[data-world-explode]"), y = e.querySelector("[data-world-open]"), b = [...e.querySelectorAll("[data-world-interface]")];
+	if (!l || !u || !f || !h || !g || !_ || !v || !y) return () => {};
+	let x = () => {
 		a++;
 		let e = a;
-		l?.dispose(), l = void 0;
+		c?.dispose(), c = void 0;
 		let o = t.family.id === "construction" && t.environment.id === "hotel";
-		if (u.closest(".world-model")?.classList.toggle("has-context-map", !o), u.setAttribute("aria-hidden", String(o)), o) {
-			u.innerHTML = `<div class="hotel-scene" data-renderer="diagram"><div class="hotel-scene-fallback">${f("construction", {
+		if (l.closest(".world-model")?.classList.toggle("has-context-map", !o), l.setAttribute("aria-hidden", String(o)), o) {
+			l.innerHTML = `<div class="hotel-scene" data-renderer="diagram"><div class="hotel-scene-fallback">${d("construction", {
 				angle: n,
 				exploded: r,
 				annotated: !0,
 				focused: i
 			})}</div><div class="hotel-scene-canvas"></div></div>`;
-			let t = u.querySelector(".hotel-scene"), o = u.querySelector(".hotel-scene-canvas");
-			t && o && import("./hotel-scene-DOt99-ck.js").then(({ mountHotelScene: s }) => {
-				c || e !== a || (l = s(o, {
+			let t = l.querySelector(".hotel-scene"), o = l.querySelector(".hotel-scene-canvas");
+			t && o && import("./hotel-scene-njdWbN6z.js").then(({ mountHotelScene: l }) => {
+				s || e !== a || (c = l(o, {
 					angle: n,
 					exploded: r,
 					focus: i,
@@ -1506,26 +1500,26 @@ function _(e) {
 			}).catch(() => {
 				t.dataset.renderer = "diagram";
 			});
-		} else u.innerHTML = h(t);
-	}, C = (a = !0) => {
-		if (a) S();
+		} else l.innerHTML = m(t);
+	}, S = (a = !0) => {
+		if (a) x();
 		else {
-			l?.update({
+			c?.update({
 				angle: n,
 				exploded: r,
 				focus: i
 			});
-			let e = u.querySelector(".hotel-scene-fallback");
-			e && u.querySelector(".hotel-scene")?.dataset.renderer !== "webgl" && (e.innerHTML = f("construction", {
+			let e = l.querySelector(".hotel-scene-fallback");
+			e && l.querySelector(".hotel-scene")?.dataset.renderer !== "webgl" && (e.innerHTML = d("construction", {
 				angle: n,
 				exploded: r,
 				annotated: !0,
 				focused: i
 			}));
 		}
-		let o = t.family.id === "construction" && t.environment.id === "hotel";
-		d.style.setProperty("--sector-accent", t.family.accent), p.value = t.family.id, g.innerHTML = m(t.family.environments, t.environment.id), _.value = t.phase.id;
-		let c = o ? [
+		let s = t.family.id === "construction" && t.environment.id === "hotel";
+		u.style.setProperty("--sector-accent", t.family.accent), f.value = t.family.id, h.innerHTML = p(t.family.environments, t.environment.id), g.value = t.phase.id;
+		let m = s ? [
 			"Livraison J25 : les menuiseries conditionnent la fermeture de la zone. Comparez les engagements des fournisseurs.",
 			"Fermeture de la zone J30 : les doublages commencent ensuite. Un gain amont se propage dans le planning.",
 			"Chambre témoin J50, cible J30 : 20 jours ouvrés de retard. Le contrôle documentaire reste ouvert."
@@ -1533,21 +1527,24 @@ function _(e) {
 			`${t.environment.object}. Acteurs : ${t.environment.owner}.`,
 			`${t.environment.interface}. ${t.phase.question}`,
 			`${t.environment.acceptance}. Un contrôle prévu n’est pas une acceptation démontrée.`
-		], h = [
+		], S = [
 			["[data-world-kicker]", t.phase.title],
 			["[data-world-selection-summary]", `${t.family.title} · ${t.environment.title}`],
 			["[data-world-title]", t.environment.title],
 			["[data-world-description]", t.environment.object],
 			["[data-world-coverage]", t.playable ? "Mission calculée · 4 plans à comparer" : "Dossier exploratoire · repères métier, sans simulation chiffrée"],
-			["[data-world-focus]", c[i - 1] ?? ""],
-			["[data-world-model-label]", o ? "HÔTEL / MAQUETTE ILLUSTRATIVE" : "INTERFACES / LECTURE DU PROJET"]
+			["[data-world-focus]", m[i - 1] ?? ""],
+			["[data-world-model-label]", s ? "HÔTEL / MAQUETTE ILLUSTRATIVE" : "INTERFACES / LECTURE DU PROJET"]
 		];
-		for (let [t, n] of h) {
+		for (let [t, n] of S) {
 			let r = e.querySelector(t ?? "");
 			r && (r.textContent = n ?? "");
 		}
-		b.href = t.playable ? "/beta/#/mission/construction" : `/beta/#${s(t.family.id, t.environment.id, t.phase.id)}`, b.textContent = t.playable ? "Lire les pièces et comparer ↗" : "Examiner les repères métier ↗", v.hidden = y.hidden = !o, y.setAttribute("aria-pressed", String(r)), x.forEach((e, t) => {
-			e.setAttribute("aria-pressed", String(t + 1 === i)), e.textContent = o ? [
+		y.href = t.playable ? "/beta/#/mission/construction" : `/beta/#${function(e, t, n) {
+			let r = o(e, t, n);
+			return `/univers/${r.family.id}?environnement=${r.environment.id}&phase=${r.phase.id}`;
+		}(t.family.id, t.environment.id, t.phase.id)}`, y.textContent = t.playable ? "Lire les pièces et comparer ↗" : "Examiner les repères métier ↗", _.hidden = v.hidden = !s, v.setAttribute("aria-pressed", String(r)), b.forEach((e, t) => {
+			e.setAttribute("aria-pressed", String(t + 1 === i)), e.textContent = s ? [
 				"1 · Menuiseries",
 				"2 · Fermeture de la zone",
 				"3 · Chambre témoin"
@@ -1557,41 +1554,40 @@ function _(e) {
 				"3 · Acceptation"
 			][t] ?? "";
 		});
-	}, w = () => {
+	}, C = () => {
 		n = -35, r = !1, i = 1;
+	}, w = () => {
+		t = o(f.value), C(), S();
 	}, T = () => {
-		t = o(p.value), w(), C();
+		t = o(t.family.id, h.value, g.value), C(), S();
 	}, E = () => {
-		t = o(t.family.id, g.value, _.value), w(), C();
-	}, D = () => {
-		t = o(t.family.id, t.environment.id, _.value), C(!1);
-	}, O = (e) => {
-		i = Number(e.currentTarget.dataset.worldInterface), C(!1);
+		t = o(t.family.id, t.environment.id, g.value), S(!1);
+	}, D = (e) => {
+		i = Number(e.currentTarget.dataset.worldInterface), S(!1);
+	}, O = () => {
+		n = n >= 235 ? -35 : n + 90, S(!1);
 	}, k = () => {
-		n = n >= 235 ? -35 : n + 90, C(!1);
-	}, A = () => {
-		r = !r, C(!1);
+		r = !r, S(!1);
 	};
 	return [
-		p,
+		f,
+		h,
 		g,
 		_,
 		v,
-		y,
-		...x
+		...b
 	].forEach((e) => {
 		e.disabled = !1;
-	}), p.addEventListener("change", T), g.addEventListener("change", E), _.addEventListener("change", D), v.addEventListener("click", k), y.addEventListener("click", A), x.forEach((e) => {
-		e.addEventListener("click", O);
-	}), C(), () => {
-		c = !0, a++, l?.dispose(), p.removeEventListener("change", T), g.removeEventListener("change", E), _.removeEventListener("change", D), v.removeEventListener("click", k), y.removeEventListener("click", A), x.forEach((e) => {
-			e.removeEventListener("click", O);
+	}), f.addEventListener("change", w), h.addEventListener("change", T), g.addEventListener("change", E), _.addEventListener("click", O), v.addEventListener("click", k), b.forEach((e) => {
+		e.addEventListener("click", D);
+	}), S(), () => {
+		s = !0, a++, c?.dispose(), f.removeEventListener("change", w), h.removeEventListener("change", T), g.removeEventListener("change", E), _.removeEventListener("click", O), v.removeEventListener("click", k), b.forEach((e) => {
+			e.removeEventListener("click", D);
 		});
 	};
 }
 if (typeof document < "u") {
 	let e = document.getElementById("home-project-worlds");
-	e && _(e);
+	e && g(e);
 }
-//#endregion
-export { p as contextTaxonomy, _ as mountSectorHome, g as renderSectorHome };
+export { f as contextTaxonomy, g as mountSectorHome, h as renderSectorHome };
