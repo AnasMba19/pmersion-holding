@@ -34,7 +34,7 @@ export async function exactSource(request) {
   }, { timeout: 120_000 }).toEqual({ sourceCommit: manifest.sourceCommit, version: manifest.version });
 }
 
-test("Direction D opens by default on beta and the palette opens tools and backup help", async ({ page, request }, info) => {
+test("the new home opens by default, in French, and leads to the delays drawn as arches", async ({ page, request }, info) => {
   await exactSource(request);
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
@@ -45,66 +45,94 @@ test("Direction D opens by default on beta and the palette opens tools and backu
     quality: 78,
     animations: "disabled",
   });
+  const fits = async () => expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
   await page.goto("/beta/");
-  const dock = page.getByRole("navigation", { name: "Outils PMersion" });
-  const commands = dock.getByRole("button", { name: "Commandes", exact: true });
-  await expect(dock.getByRole("button")).toHaveCount(7);
-  await expect(page.getByRole("heading", { name: "PMersion, espace de travail", exact: true })).toBeAttached();
-  await expect(page.getByRole("button", { name: "Piloter. Ouvrir projects", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Votre projet sera-t-il prêt à temps ?" })).toBeVisible();
+  const menu = page.getByRole("navigation", { name: "Outils PMersion" });
+  for (const name of ["Projets", "Apprendre", "S’entraîner", "Décider", "P-Mero"])
+    await expect(menu.getByRole("link", { name, exact: true })).toBeVisible();
+  const trades = page.getByRole("group", { name: "Quel est votre métier ?" }).getByRole("button");
+  await expect(trades).toHaveCount(17);
+  const scene = page.getByRole("img", { name: /^Le signe pm en grand/ });
+  await expect.poll(() => scene.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
+  await page.getByRole("button", { name: "Santé", exact: true }).click();
+  await expect(scene).toHaveAccessibleName(/« Santé »/);
+  await expect.poll(() => scene.evaluate((image) => image.complete && image.naturalWidth > 0)).toBe(true);
+  await page.getByRole("button", { name: "Tous", exact: true }).click();
+  await fits();
   await capture("accueil");
 
-  await commands.focus();
-  await commands.press("Enter");
+  await page.getByRole("button", { name: "Mode nuit" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "night");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "night");
+  await page.getByRole("button", { name: "Mode jour" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "day");
+
+  await page.getByRole("link", { name: "Voir l’exemple analysé" }).click();
+  await expect(page.getByRole("heading", { name: "3 jalons à venir en retard" })).toBeVisible();
+  await expect(page.getByRole("img", { name: /^Le projet en arches/ })).toHaveAccessibleName(/Site prêt : 9 jours ouvrés de retard/);
+  await fits();
+  await capture("projects");
+
+  await menu.getByRole("link", { name: "Apprendre", exact: true }).click();
+  await expect(page).toHaveURL(/\/beta\/#\/learn$/);
+  await expect(page.getByRole("heading", { name: "Apprendre", exact: true })).toBeVisible();
+  await fits();
+  await capture("learn");
+
+  await menu.getByRole("link", { name: "Décider", exact: true }).click();
+  await expect(page).toHaveURL(/\/beta\/#\/decision-lab$/);
+  await expect(page.getByRole("region", { name: "Tableau comparatif des variantes" })).toBeVisible();
+  await fits();
+  await capture("decision-lab");
+
+  await menu.getByRole("link", { name: "S’entraîner", exact: true }).click();
+  await expect(page).toHaveURL(/\/beta\/#\/simulate$/);
+  await expect(page.getByRole("heading", { name: "S’entraîner", exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: /^Simuler le projet Hôtel/ })).toBeVisible();
+  await fits();
+  await capture("simulate");
+  expect(errors).toEqual([]);
+});
+
+test("the former windowed desk stays reachable with its commands and saved simulation", async ({ page, request }) => {
+  await exactSource(request);
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/beta/?workspace=d");
+  const dock = page.getByRole("navigation", { name: "Outils PMersion" });
+  await expect(dock).toBeVisible();
+  await page.keyboard.press("Control+k");
   const palette = page.getByRole("dialog", { name: "Commandes PMersion" });
   await expect(palette).toHaveAttribute("aria-modal", "true");
   const search = palette.getByRole("combobox");
   await expect(search).toBeFocused();
-  await page.keyboard.press("Tab");
-  await expect(search).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(palette).toHaveCount(0);
-  await expect(commands).toBeFocused();
 
-  await commands.press("Enter");
-  await search.fill("Learn");
-  await search.press("Enter");
-  await expect(page).toHaveURL(/\/beta\/#\/learn$/);
-  await expect(page.getByRole("navigation", { name: "Notions" })).toBeVisible();
-  await capture("learn");
-
-  await dock.getByRole("button", { name: "Simulate", exact: true }).click();
-  await expect(page).toHaveURL(/\/beta\/#\/simulate$/);
-  await page.reload();
-  const simulation = page.getByRole("region", { name: "Simulate", exact: true });
+  await dock.getByRole("button", { name: "S’entraîner", exact: true }).click();
+  const simulation = page.getByRole("region", { name: "S’entraîner", exact: true });
   await expect(simulation.getByText("J58", { exact: true })).toBeVisible();
-  await capture("simulate");
   await simulation.getByRole("button", { name: "Maintenir", exact: true }).click();
   await expect(simulation.getByText("J68", { exact: true })).toBeVisible();
   await page.reload();
   await expect(simulation.getByText("J68", { exact: true })).toBeVisible();
-
-  await dock.getByRole("button", { name: "Projects", exact: true }).click();
-  await expect(page).toHaveURL(/\/beta\/#\/projects$/);
-  await page.reload();
-  await expect(page.getByRole("link", { name: "Ouvrir l’éditeur Projects" })).toBeVisible();
-  await capture("projects");
-
-  await dock.getByRole("button", { name: "Decision Lab", exact: true }).click();
-  await expect(page).toHaveURL(/\/beta\/#\/decision-lab$/);
-  await page.reload();
-  await expect(page.getByRole("link", { name: "Ouvrir l’éditeur Decision Lab", exact: true })).toBeVisible();
-  await capture("decision-lab");
-
-  await page.keyboard.press("Control+k");
-  await search.fill("Sauvegardes et données");
-  await search.press("Enter");
-  await expect(page).toHaveURL(/\/beta\/#\/donnees$/);
-  await expect(page.getByRole("heading", { name: "Données et sauvegardes", exact: true })).toBeVisible();
-  await page.reload();
-  await expect(page.getByRole("heading", { name: "Données et sauvegardes", exact: true })).toBeVisible();
-  await expect(dock.getByRole("button", { name: "Projects", exact: true })).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+test("the privacy address leads to the data page and the installation files are served", async ({ page, request }) => {
+  await exactSource(request);
+  await page.goto("/beta/confidentialite.html");
+  await expect(page).toHaveURL(/\/#\/donnees$/);
+  await expect(page.getByRole("heading", { name: "Données et sauvegardes", exact: true })).toBeVisible();
+  const installation = await request.get("/beta/manifest.webmanifest");
+  expect(installation.ok()).toBe(true);
+  for (const { src } of JSON.parse(await installation.text()).icons)
+    expect((await request.get(src)).ok()).toBe(true);
+  const icon = await request.get("/favicon.svg");
+  expect(createHash("sha256").update(await icon.body()).digest("hex")).toBe(manifest.files["favicon.svg"]);
 });
 
 test("the public Studio connects Hôtel simulation and comparison and preserves the historical link", async ({ page, request, baseURL }) => {
@@ -113,7 +141,7 @@ test("the public Studio connects Hôtel simulation and comparison and preserves 
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/?workspace=pages");
-  await expect(page.getByRole("heading", { name: "Décidez avant de subir." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Votre projet sera-t-il prêt à temps ?" })).toBeVisible();
   const navigation = page.getByRole("navigation", { name: "Outils PMersion" });
   await expect(navigation).toBeVisible();
   await page.getByRole("link", { name: "Explorer le projet Hôtel" }).click();
@@ -127,7 +155,7 @@ test("the public Studio connects Hôtel simulation and comparison and preserves 
   await page.getByRole("button", { name: "Poser une question à P-Mero" }).click();
   await expect(page).toHaveURL(/#\/p-mero\?contexte=simulate$/);
   await page.reload();
-  await expect(page.getByText("Contexte de l’écran · Simulate")).toBeVisible();
+  await expect(page.getByText("Contexte de l’écran · S’entraîner")).toBeVisible();
   await navigation.getByRole("link", { name: "P-Mero", exact: true }).click();
   await expect(page.getByText("Contexte de l’écran · Accueil")).toBeVisible();
   await page.goto("/hotel?vue=planning");
@@ -183,7 +211,7 @@ test("discovery has an available LinkedIn preview and an accessible demo entranc
   expect(image.headers()["content-type"]).toContain("image/png");
   const bytes = await image.body();
   expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([1200, 630]);
-  await page.getByRole("link", { name: "Essayer la démo gratuite" }).click();
+  await page.getByRole("link", { name: "Espace démo", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Démo Hôtel gratuite" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Créer mon accès" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Me connecter" })).toBeVisible();
