@@ -48,7 +48,7 @@ test("the new home opens by default, in French, and leads to the delays drawn as
   const fits = async () => expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
   await page.goto("/beta/");
-  await expect(page.getByRole("heading", { name: "Votre projet sera-t-il prêt à temps ?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Faites vos erreurs ici. Pas sur le vrai projet." })).toBeVisible();
   const menu = page.getByRole("navigation", { name: "Outils PMersion" });
   for (const name of ["Projets", "Apprendre", "S’entraîner", "Décider", "P-Mero"])
     await expect(menu.getByRole("link", { name, exact: true })).toBeVisible();
@@ -70,7 +70,18 @@ test("the new home opens by default, in French, and leads to the delays drawn as
   await page.getByRole("button", { name: "Mode jour" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "day");
 
-  await page.getByRole("link", { name: "Voir l’exemple analysé" }).click();
+  // Le texte et les boutons restent au-dessus de l'image, quelle que soit la largeur.
+  const [actions, world] = await page.evaluate(() => {
+    const box = document.querySelector(".welcome-scene > div").getBoundingClientRect();
+    return [
+      document.querySelector(".welcome-actions").getBoundingClientRect().bottom,
+      box.top + box.height * (innerWidth < 600 ? 0.465 : 0.418),
+    ];
+  });
+  expect(actions).toBeLessThanOrEqual(world);
+
+  await page.getByRole("button", { name: "Voir les treize volets" }).click();
+  await page.getByRole("link", { name: "Ouvrir ce volet : Délais" }).click();
   await expect(page.getByRole("heading", { name: "3 jalons à venir en retard" })).toBeVisible();
   await expect(page.getByRole("img", { name: /^Le projet en arches/ })).toHaveAccessibleName(/Site prêt : 9 jours ouvrés de retard/);
   await fits();
@@ -141,7 +152,7 @@ test("the public Studio connects Hôtel simulation and comparison and preserves 
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/?workspace=pages");
-  await expect(page.getByRole("heading", { name: "Votre projet sera-t-il prêt à temps ?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Faites vos erreurs ici. Pas sur le vrai projet." })).toBeVisible();
   const navigation = page.getByRole("navigation", { name: "Outils PMersion" });
   await expect(navigation).toBeVisible();
   await page.getByRole("link", { name: "Explorer le projet Hôtel" }).click();

@@ -1,1 +1,0 @@
-import{a,i,o}from"./react--RIWLhga.js";import{lt as r,mt as t}from"./index-MZUrCltD.js";var e=t(r(),1);function n(){!a.current&&i();let[r]=e.useState(o.current);return r}export{n as t};
