@@ -1,0 +1,1 @@
+var e=e=>e.replace(/^1(?=\s)/,`1er`),t=e=>e.replace(/\d{4,}(?=\s?€)/g,e=>Number(e).toLocaleString(`fr-FR`)).replace(/\b([01]) jours( ouvrés| calendaires)?\b/g,(e,t,n=``)=>`${t} jour${n.replace(/s$/,``)}`);export{t as n,e as t};

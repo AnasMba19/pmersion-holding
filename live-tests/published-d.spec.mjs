@@ -73,5 +73,5 @@ test("an unknown address shows the site's own page", async ({ page, request }) =
   expect(response.status()).toBe(404);
   await expect(page.getByRole("heading", { name: "Cette page n’existe pas." })).toBeVisible();
   await page.getByRole("link", { name: "Revenir à l’accueil" }).click();
-  await expect(page.getByRole("heading", { name: "Votre projet sera-t-il prêt à temps ?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Faites vos erreurs ici. Pas sur le vrai projet." })).toBeVisible();
 });

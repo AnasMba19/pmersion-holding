@@ -1,0 +1,1 @@
+import{a,i,o}from"./react-D_xHfegB.js";import{lt as r,mt as t}from"./index-Cyv520pN.js";var e=t(r(),1);function n(){!a.current&&i();let[r]=e.useState(o.current);return r}export{n as t};
