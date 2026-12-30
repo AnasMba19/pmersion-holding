@@ -104,7 +104,7 @@
       "construction/hotel/realisation"
     ]
   },
-  "sourceCommit": "906612bab8fcdd7edf9b3434c9e62755dd932613",
+  "sourceCommit": "1223114bddcdb74dd828d92885c68f581c50b273",
   "builtAt": "2026-12-30",
   "generator": "scripts/build-public-release.mjs",
   "provenance": "Compiled from a clean checkout whose Git HEAD equals sourceCommit; legacy inputs are pinned and checksummed.",

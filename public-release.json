@@ -1,7 +1,7 @@
 {
   "schema": "pmersion-public-bundle.1",
   "version": "0.24.0",
-  "sourceCommit": "906612bab8fcdd7edf9b3434c9e62755dd932613",
+  "sourceCommit": "1223114bddcdb74dd828d92885c68f581c50b273",
   "builtAt": "2026-12-30",
   "legacy": {
     "repository": "AnasMba19/pmersion-holding",
@@ -420,7 +420,7 @@
     "beta/models/README.md": "7d198db9de2b32104f7c285c128e22496d97ae8c383d7658e28a6bc723542a01",
     "beta/models/hotel120.glb": "8f75f6156a3b3eb0378c098927435c569e4af8761a36cfb35ece04b4d9db4232",
     "beta/models/manifest.json": "ad6ba6e80758307560abecc7c54a681f082b0ba1f94affd182956bbf42c10f36",
-    "beta/release.json": "bb8540c2e3d5722c272f80723e2b68c76bb99ccdde0a8be0109afea11d238ab5",
+    "beta/release.json": "16186e69330db40c2ae0277efc42e32779d3e76a45841d933dee6d787c51f79d",
     "beta/share-card.png": "4acbfdee8d7fe49d57ad7ce8198d657546189a0a0b39d85d2f0710618e128f67",
     "beta/theme-start.js": "3f471135ff1c24cafe56256a07db8a2b92e047e323d5051401bf06c5ab1437b6",
     "classique.html": "3dc39246c07287ecaebd6d7195a320a0d7c06f16077fc1d872be50e5f8be89ae",
