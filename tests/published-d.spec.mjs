@@ -53,7 +53,7 @@ test("the new home opens by default, in French, and leads to the delays drawn as
   for (const name of ["Projets", "Apprendre", "S’entraîner", "Décider", "P-Mero"])
     await expect(menu.getByRole("link", { name, exact: true })).toBeVisible();
   const trades = page.getByRole("group", { name: "Quel est votre métier ?" }).getByRole("button");
-  await expect(trades).toHaveCount(17);
+  await expect(trades).toHaveCount(24);
   const scene = page.getByRole("img", { name: /^Le signe pm en grand/ });
   await expect.poll(() => scene.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
   await page.getByRole("button", { name: "Santé", exact: true }).click();
@@ -227,7 +227,7 @@ test("the site policy blocks nothing the pages need and the root files are serve
   page.on("console", (message) => {
     if (/Content.Security.Policy/i.test(message.text())) blocked.push(message.text());
   });
-  for (const route of ["/", "/projects/derive?exemple=entrepot", "/hotel", "/simulate/hotel-episode", "/projects/hotel/simulation", "/decision-lab?outil=edition", "/espace", "/p-mero"]) {
+  for (const route of ["/", "/projects/derive?exemple=entrepot", "/projects/pilotage", "/projects/risques", "/secteurs", "/hotel", "/simulate/hotel-episode", "/projects/hotel/simulation", "/decision-lab?outil=edition", "/espace", "/p-mero"]) {
     await page.goto(`/#${route}`);
     await page.reload();
     await expect(page.locator("h1").first()).toBeAttached();

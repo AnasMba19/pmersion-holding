@@ -101,7 +101,7 @@
   z-index: 1;
 }
 .world-selector > p {
-  font: 11px / 1.5 var(--f-m, ui-monospace, monospace);
+  font: 12px / 1.5 var(--f-m, ui-monospace, monospace);
   letter-spacing: 0.06em;
   margin-bottom: 20px;
 }
@@ -159,7 +159,7 @@
   position: absolute;
   left: 24px;
   bottom: 24px;
-  font: 10px / 1.6 var(--f-m, ui-monospace, monospace);
+  font: 12px / 1.6 var(--f-m, ui-monospace, monospace);
   color: var(--d-muted);
 }
 .world-model-label::before {
@@ -179,7 +179,7 @@
   color: var(--world-ink);
   border-left: 3px solid var(--d-action);
   padding-left: 8px;
-  font-size: 11px;
+  font-size: 12px;
 }
 .world-context h2 {
   font: 600 calc(38px * var(--display-scale, 1)) / 1.04 var(--font-project-display);
@@ -233,7 +233,7 @@
   display: flex;
   justify-content: space-between;
   gap: 20px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--d-muted);
   padding: 14px 0;
   border-bottom: 1px solid var(--world-line);
@@ -610,7 +610,7 @@ html[data-motion="reduced"] .sector-card .sector-scene {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  font: 10px / 1.6 var(--f-m, ui-monospace, monospace);
+  font: 12px / 1.6 var(--f-m, ui-monospace, monospace);
   letter-spacing: 0.04em;
   color: var(--d-muted);
 }
@@ -623,7 +623,7 @@ html[data-motion="reduced"] .sector-card .sector-scene {
   border: 0;
 }
 .sector-model-controls legend {
-  font: 11px / 1.6 var(--f-m, ui-monospace, monospace);
+  font: 12px / 1.6 var(--f-m, ui-monospace, monospace);
   margin-bottom: 10px;
 }
 .sector-model-caption {
@@ -641,7 +641,7 @@ html[data-motion="reduced"] .sector-card .sector-scene {
   max-height: 540px;
 }
 .sector-kicker {
-  font: 11px / 1.8 var(--f-m, ui-monospace, monospace);
+  font: 12px / 1.8 var(--f-m, ui-monospace, monospace);
   color: var(--d-muted);
   letter-spacing: 0.055em;
 }
@@ -667,7 +667,7 @@ html[data-motion="reduced"] .sector-card .sector-scene {
 }
 .sector-document small {
   color: var(--d-muted);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
 }
 .sector-document strong {
@@ -741,7 +741,7 @@ html[data-motion="reduced"] .sector-card .sector-scene {
     padding: 15px;
   }
   .sector-model-top {
-    font-size: 10px;
+    font-size: 12px;
   }
   .sector-transfer {
     grid-template-columns: 1fr;
@@ -754,7 +754,7 @@ html[data-motion="reduced"] .sector-card .sector-scene {
     flex: 1 1 130px;
   }
   .sector-card-top {
-    font-size: 10px;
+    font-size: 12px;
   }
 }
 
@@ -797,7 +797,7 @@ html[data-motion="reduced"] .sector-card .sector-scene {
 }
 .world-selector .world-quick-label {
   margin: 24px 0 10px;
-  font-size: 10px;
+  font-size: 12px;
 }
 .world-quick {
   display: flex;
@@ -810,7 +810,7 @@ html[data-motion="reduced"] .sector-card .sector-scene {
   flex: 1 1 130px;
   border: 1px solid var(--world-line);
   border-radius: 6px;
-  font-size: 11px;
+  font-size: 12px;
   min-height: 44px;
   padding: 8px;
 }
