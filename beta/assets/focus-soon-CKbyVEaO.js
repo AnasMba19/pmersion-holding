@@ -1,0 +1,1 @@
+var e=e=>requestAnimationFrame(()=>e.current?.focus());export{e as t};

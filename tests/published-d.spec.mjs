@@ -1,9 +1,24 @@
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
 const manifest = JSON.parse(readFileSync(new URL("../public-release.json", import.meta.url), "utf8"));
 const api = "https://pmersion-pmero-public.pmersion-lab.workers.dev/api/p-mero";
+
+test("every delivered file matches the release manifest", () => {
+  const root = new URL("../", import.meta.url);
+  const entries = Object.entries(manifest.files);
+  expect(entries.length).toBeGreaterThan(0);
+  for (const [path, expected] of entries) {
+    const url = new URL(path, root);
+    expect(url.href.startsWith(root.href), path).toBe(true);
+    const digest = createHash("sha256").update(readFileSync(url)).digest("hex");
+    expect(digest, path).toBe(expected);
+  }
+  for (const path of manifest.removePublishedPaths) {
+    expect(existsSync(new URL(path, root)), path).toBe(false);
+  }
+});
 
 async function guardReadOnlyPmero(page, baseURL) {
   const local = new URL(baseURL).hostname === "127.0.0.1";
